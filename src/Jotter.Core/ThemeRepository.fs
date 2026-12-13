@@ -27,14 +27,14 @@ type ThemeCacheMetadata =
 
 [<CLIMutable>]
 type private CachedCatalogEntry =
-    { id: string
-      name: string
-      path: string }
+    { [<JsonProperty>] id: string
+      [<JsonProperty>] name: string
+      [<JsonProperty>] path: string }
 
 [<CLIMutable>]
 type private CachedCatalog =
-    { schemaVersion: int
-      themes: CachedCatalogEntry array }
+    { [<JsonProperty>] schemaVersion: int
+      [<JsonProperty>] themes: CachedCatalogEntry array }
 
 module ThemeRepository =
     let catalogFileName = "themes.json"
@@ -117,7 +117,7 @@ module ThemeRepository =
             if File.Exists(temporary) then File.Delete(temporary)
             reraise ()
 
-    let private validateCatalogBytes (bytes: byte array) =
+    let validateCatalogBytes (bytes: byte array) =
         try
             let catalog = JsonConvert.DeserializeObject<CachedCatalog>(Encoding.UTF8.GetString(bytes))
             if isNull (box catalog) || catalog.schemaVersion <> 1 then

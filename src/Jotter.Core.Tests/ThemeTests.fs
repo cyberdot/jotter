@@ -3,6 +3,7 @@ module Jotter.Core.Tests.ThemeTests
 open System.IO
 open System
 open System.Reflection
+open System.Text
 open Newtonsoft.Json
 open Xunit
 open Swensen.Unquote
@@ -109,6 +110,25 @@ let ``catalog rejects unsafe ids before they can be used as project paths`` () =
 
         test <@ result @>
     )
+
+[<Fact>]
+let ``remote catalog accepts a valid schema and rejects unsupported versions`` () =
+    let catalog = """{"schemaVersion":1,"themes":[{"id":"jotter","name":"Jotter","path":"jotter"}]}"""
+    let bytes = Encoding.UTF8.GetBytes(catalog)
+
+    ThemeRepository.validateCatalogBytes bytes
+
+    let unsupported = Encoding.UTF8.GetBytes(catalog.Replace("\"schemaVersion\":1", "\"schemaVersion\":2"))
+    let error = Assert.Throws<BuildException>(fun () -> ThemeRepository.validateCatalogBytes unsupported)
+    test <@ error.Message.Contains("unsupported schema") @>
+
+[<Fact>]
+let ``remote catalog rejects unsafe paths`` () =
+    let catalog = """{"schemaVersion":1,"themes":[{"id":"jotter","name":"Jotter","path":"../jotter"}]}"""
+    let error =
+        Assert.Throws<BuildException>(fun () -> ThemeRepository.validateCatalogBytes (Encoding.UTF8.GetBytes(catalog)))
+
+    test <@ error.Message.Contains("unsafe path") @>
 
 [<Fact>]
 let ``theme compatibility uses the informational product version`` () =
