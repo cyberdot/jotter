@@ -40,17 +40,16 @@ Download the archive for your platform from GitHub Releases and extract the comp
 Windows:
 
 ```powershell
-.\Jotter.Console.exe --help
+.\jotter.exe --help
 ```
 
 Linux/macOS:
 
 ```bash
-./Jotter.Console --help
+./jotter --help
 ```
 
-The standalone release is self-contained and does not require the .NET SDK or runtime. You may
-rename the executable to `jotter`.
+The standalone release is self-contained and does not require the .NET SDK or runtime.
 
 Themes are intentionally not embedded in the standalone archive. On the first `theme list` or
 `init`, Jotter downloads the catalog and only the requested theme from `cyberdot/jotter`.
