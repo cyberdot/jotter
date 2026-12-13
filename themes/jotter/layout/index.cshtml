@@ -1,0 +1,59 @@
+<section class="hero">
+    <p class="eyebrow"><span class="eyebrow-dot"></span> A small tool for your corner of the web</p>
+    <h1>Write it down.<br /><span>Put it out there.</span></h1>
+    <p class="hero-copy">@Model.config.description</p>
+    <div class="hero-actions">
+        <a class="button button-primary" href="https://github.com/cyberdot/jotter">Explore Jotter <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="/#writing">Read the writing <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-note">
+        <span class="note-line"></span>
+        <span>Open source&nbsp; · &nbsp;Markdown in, website out</span>
+    </div>
+</section>
+
+<section class="writing-section" id="writing">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">From the notebook</p>
+            <h2>Latest writing</h2>
+        </div>
+        <a class="text-link" href="/blog.rss">RSS feed <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="post-list">
+        @foreach (var post in Model.content) {
+            <article class="post-card">
+                <div class="post-card-meta">
+                    <time datetime="@post.frontmatter.created.ToString("yyyy-MM-dd")">@post.frontmatter.created.ToString(Model.config.dateFormat)</time>
+                    @if (post.frontmatter.tags.Length > 0) {
+                        <span class="meta-separator" aria-hidden="true">/</span>
+                        <a href="/tags/@(Jotter.Core.IOUtils.urlSlug(post.frontmatter.tags[0])).html">@post.frontmatter.tags[0]</a>
+                    }
+                </div>
+                <h3><a href="/posts/@post.filename">@post.frontmatter.title</a></h3>
+                <div class="post-excerpt">@Raw(post.excerpt)</div>
+                <a class="read-link" href="/posts/@post.filename" aria-label="Read @post.frontmatter.title">Read note <span aria-hidden="true">↗</span></a>
+            </article>
+        }
+    </div>
+
+    <nav class="pagination" aria-label="Post pages">
+        @if (Model.prev > 0) {
+            <a class="button button-secondary" href="/@Model.prevFileName">← Newer posts</a>
+        } else {
+            <span></span>
+        }
+        <span class="page-count">Page @Model.current</span>
+        @if (Model.next > 0) {
+            <a class="button button-secondary" href="/@Model.nextFileName">Older posts →</a>
+        }
+    </nav>
+</section>
+
+<section class="closing-note">
+    <p class="eyebrow">Your words belong to you</p>
+    <h2>A quieter way to publish.</h2>
+    <p>Keep your writing in plain Markdown and publish a fast, personal website with Jotter.</p>
+    <a class="text-link" href="https://github.com/cyberdot/jotter">See the project on GitHub <span aria-hidden="true">↗</span></a>
+</section>

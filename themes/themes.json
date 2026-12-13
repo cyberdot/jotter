@@ -20,6 +20,12 @@
       "description": "A Poole-based sidebar theme"
     },
     {
+      "id": "jotter",
+      "name": "Jotter",
+      "path": "jotter",
+      "description": "A warm, editorial home for the Jotter project"
+    },
+    {
       "id": "poole",
       "name": "Poole",
       "path": "poole",
