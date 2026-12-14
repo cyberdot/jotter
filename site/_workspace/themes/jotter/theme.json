@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "jotter",
+  "name": "Jotter",
+  "version": "1.0.0",
+  "jotter": ">=1.0.0 <2.0.0",
+  "author": "Jotter contributors",
+  "license": "MIT",
+  "templates": {
+    "base": "layout/layout.cshtml",
+    "index": "layout/index.cshtml",
+    "post": "layout/post.cshtml",
+    "page": "layout/page.cshtml",
+    "postLayout": "layout/post_layout.cshtml",
+    "tagLayout": "layout/tag_layout.cshtml",
+    "tagIndex": "layout/tag_index.cshtml"
+  },
+  "assets": {
+    "styles": [
+      "assets/css/theme.css"
+    ],
+    "scripts": []
+  },
+  "features": [
+    "posts",
+    "pages",
+    "tags",
+    "pagination"
+  ]
+}

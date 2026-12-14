@@ -1,0 +1,26 @@
+<article class="article-shell">
+    <a class="back-link" href="/">← All writing</a>
+    <header class="article-header">
+        <p class="eyebrow">Field note</p>
+        <h1>@Model.frontmatter.title</h1>
+        <div class="article-meta">
+            <time datetime="@Model.frontmatter.created.ToString("yyyy-MM-dd")">@Model.frontmatter.created.ToString(Model.config.dateFormat)</time>
+            @if (Model.frontmatter.tags.Length > 0) {
+                <span aria-hidden="true">·</span>
+                @foreach (var tag in Model.frontmatter.tags) {
+                    <a href="/tags/@(Jotter.Core.IOUtils.urlSlug(tag)).html">@tag</a>
+                }
+            }
+        </div>
+    </header>
+    <div class="article-content">
+        @Raw(Model.content)
+    </div>
+    @if (Model.config.enableDisqusComments) {
+        @Raw(Jotter.Core.DisqusComments.render(Model.path, Model.config.disqusUrl))
+    }
+    <footer class="article-footer">
+        <span>Written by @Model.config.author</span>
+        <a href="/">Back to @Model.config.name <span aria-hidden="true">↗</span></a>
+    </footer>
+</article>

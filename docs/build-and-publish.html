@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-gb">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Jotter - static blog generator written in F#" />
+    <meta name="theme-color" content="#f5f2eb" />
+    <base href="https://cyberdot.dev/jotter/" />
+    <title>Jotter - static blog generator written in F#</title>
+    <link rel="canonical" href="https://cyberdot.dev/jotter/build-and-publish.html" />
+    <link rel="alternate" type="application/rss+xml" title="Jotter - static blog generator written in F#" href="blog.rss" />
+    <link rel="stylesheet" href="/assets/css/theme.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Jotter - static blog generator written in F#","publisher":"Jotter - static blog generator written in F#","url":"https://cyberdot.dev/jotter/build-and-publish.html","description":"Jotter - static blog generator written in F#"}</script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Jotter - static blog generator written in F# home">
+            <span class="brand-mark" aria-hidden="true">j</span>
+            <span>Jotter - static blog generator written in F#</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/working-with-themes.html">Themes</a>
+            <a href="/docs.html">Docs</a>
+            <a class="nav-github" href="https://github.com/cyberdot">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <article class="article-shell">
+    <a class="back-link" href="/">← Home</a>
+    <header class="article-header">
+        <p class="eyebrow">Jotter - static blog generator written in F#</p>
+        <h1>Build, preview, and publish</h1>
+    </header>
+    <div class="article-content">
+        <p><a href="/docs.html">Documentation</a> / Build, preview, and publish</p>
+<h2>Build</h2>
+<p>From your site directory, run:</p>
+<pre><code class="language-bash">jotter build
+</code></pre>
+<p>Jotter renders and validates the site before replacing <code>_public</code>. A failed build leaves the
+previous output available. A successful build replaces the whole output directory, so do not keep
+hand-edited files or a separate Git repository inside <code>_public</code>.</p>
+<h2>Preview</h2>
+<pre><code class="language-bash">jotter server
+</code></pre>
+<p>Open <a href="http://localhost:5000"><a href="http://localhost:5000">http://localhost:5000</a></a>. To use another listener address, run
+<code>jotter server --urls http://127.0.0.1:8080</code>. Rebuild after changing source files, then refresh
+the browser.</p>
+<h2>Publish pre-generated output with GitHub Pages</h2>
+<p>GitHub Pages branch publishing supports the repository root or <code>/docs</code>, not an arbitrary
+<code>_public</code> folder. This workflow builds locally and commits the result:</p>
+<ol>
+<li>
+Create a GitHub repository and keep your Jotter site source in it, for example under <code>site/</code>.
+Set <code>_workspace/config.json</code>'s <code>url</code> to your intended public address and build the site locally.
+</li>
+<li>
+Copy the <strong>contents</strong> of <code>site/_public</code> into the repository's <code>docs/</code> directory. Remove stale
+generated files from <code>docs/</code> when they no longer exist in <code>_public</code>; keep any files you intend
+to maintain separately. Add an empty <code>.nojekyll</code> file to <code>docs/</code>.
+</li>
+<li>
+Review and commit the workspace and <code>docs/</code>, then push them to GitHub. Avoid committing drafts
+or other private content to a public repository.
+</li>
+<li>
+In the repository's <strong>Settings &gt; Pages</strong>, choose <strong>Deploy from a branch</strong>, select your branch
+and <code>/docs</code>, and save. GitHub deploys the committed files; Jotter does not run in CI.
+</li>
+<li>Open the published URL after deployment and check the pages and assets.</li>
+</ol>
+<p>For a custom domain, configure it in GitHub Pages and ensure the generated <code>CNAME</code> contains your
+domain. A project site at <code>https://&lt;user&gt;.github.io/&lt;repository&gt;/</code> uses a path prefix: some Jotter
+themes use root-relative links and may need their links and asset paths adjusted for that prefix.
+Setting <code>url</code> alone does not rewrite those links.</p>
+<p>You can keep <code>site/_public</code> out of Git if <code>docs/</code> is the committed output. GitHub Pages deployment
+still uses a GitHub Actions workflow, even when publishing directly from a branch.
+See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub's publishing source guide</a>
+for details.</p>
+
+    </div>
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="/">Jotter - static blog generator written in F#</a>
+        <p>Made for the independent web.</p>
+        <a href="/blog.rss">Follow along via RSS <span aria-hidden="true">↗</span></a>
+    </footer>
+    
+</body>
+</html>

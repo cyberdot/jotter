@@ -1,0 +1,20 @@
+{
+  "name": "Jotter - static blog generator written in F#",
+  "author": "cyberdot",
+  "author_description": "",
+  "author_location": "London, UK",
+  "url": "https://cyberdot.dev/jotter",
+  "description": "Jotter - static blog generator written in F#",
+  "language": "en-gb",
+  "posts_per_page": 10,
+  "sort_posts": "descending",
+  "theme": "jotter",
+  "date_format": "dd MMM yyyy",
+  "github": "cyberdot",
+  "twitter": "",
+  "linked_in": "",
+  "email": "",
+  "disqus_url": "disqus_username.disqus.com",
+  "enable_disqus_comments": false,
+  "google_analytics_id": ""
+}

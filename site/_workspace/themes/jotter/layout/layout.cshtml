@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="@Model.config.language">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="@Model.config.description" />
+    <meta name="theme-color" content="#f5f2eb" />
+    <base href="@Model.config.url/" />
+    <title>@Model.config.name</title>
+    <link rel="canonical" href="@Model.path" />
+    <link rel="alternate" type="application/rss+xml" title="@Model.config.name" href="blog.rss" />
+    @Raw(Model.css)
+    @Raw(Jotter.Core.StructuredData.website(Model.config, Model.path))
+    @if (!System.String.IsNullOrWhiteSpace(Model.config.googleAnalyticsId)) {
+        @Raw(Jotter.Core.GA.render(Model.config.googleAnalyticsId))
+    }
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="@Model.config.name home">
+            <span class="brand-mark" aria-hidden="true">j</span>
+            <span>@Model.config.name</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/working-with-themes.html">Themes</a>
+            <a href="/docs.html">Docs</a>
+            <a class="nav-github" href="https://github.com/@Model.config.github">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main>
+        @Raw(Model.content)
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="/">@Model.config.name</a>
+        <p>Made for the independent web.</p>
+        <a href="/blog.rss">Follow along via RSS <span aria-hidden="true">↗</span></a>
+    </footer>
+    @Raw(Model.js)
+</body>
+</html>

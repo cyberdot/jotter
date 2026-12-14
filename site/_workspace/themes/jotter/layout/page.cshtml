@@ -1,0 +1,10 @@
+<article class="article-shell">
+    <a class="back-link" href="/">← Home</a>
+    <header class="article-header">
+        <p class="eyebrow">@Model.config.name</p>
+        <h1>@Model.frontmatter.title</h1>
+    </header>
+    <div class="article-content">
+        @Raw(Model.content)
+    </div>
+</article>
