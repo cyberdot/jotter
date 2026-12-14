@@ -6,7 +6,7 @@
   "slug": "getting-started"
 }
 
-[Documentation](/docs.html) / Get started
+[Documentation](docs.html) / Get started
 
 Run these commands from the directory where you want to keep your site.
 
@@ -73,4 +73,4 @@ jotter page "Contact"
 Edit `_workspace/pages/contact.markdown` in the same way. Pages are rendered at the root of the
 generated site, for example as `contact.html`.
 
-[Next: Work with themes](/working-with-themes.html)
+[Next: Work with themes](working-with-themes.html)

@@ -54,9 +54,26 @@ let ``output validation rejects broken local asset references`` () =
         File.WriteAllText(SitePaths.inPublic paths Rss.rssFileName, "")
         File.WriteAllText(SitePaths.inPublic paths "sitemap.xml", "")
 
-        match OutputValidation.validate paths with
+        match OutputValidation.validate paths "http://localhost:5000" with
         | Ok() -> Assert.Fail("Expected broken output validation to fail")
         | Error errors -> test <@ errors |> List.exists (fun error -> error.Contains("missing.css")) @>
+    )
+
+[<Fact>]
+let ``output validation resolves subpath-prefixed assets and rejects missing ones`` () =
+    TestHelpers.withTempSite (fun paths ->
+        Directory.CreateDirectory(SitePaths.inPublic paths "assets/css") |> ignore
+        File.WriteAllText(SitePaths.inPublic paths "index.html", """<link href="/jotter/assets/css/site.css">""")
+        File.WriteAllText(SitePaths.inPublic paths "assets/css/site.css", "")
+        File.WriteAllText(SitePaths.inPublic paths Rss.rssFileName, "")
+        File.WriteAllText(SitePaths.inPublic paths "sitemap.xml", "")
+
+        test <@ OutputValidation.validate paths "https://example.com/jotter" = Ok() @>
+
+        File.Delete(SitePaths.inPublic paths "assets/css/site.css")
+        match OutputValidation.validate paths "https://example.com/jotter" with
+        | Ok() -> Assert.Fail("Expected missing subpath asset to fail validation")
+        | Error errors -> test <@ errors |> List.exists (fun error -> error.Contains("/jotter/assets/css/site.css")) @>
     )
 
 [<Fact>]

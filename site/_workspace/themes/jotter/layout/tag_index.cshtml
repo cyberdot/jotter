@@ -1,5 +1,5 @@
 <section class="article-shell topics-page">
-    <a class="back-link" href="/">← Home</a>
+    <a class="back-link" href="./">← Home</a>
     <header class="article-header">
         <p class="eyebrow">Browse the notebook</p>
         <h1>Topics</h1>
@@ -7,7 +7,7 @@
     </header>
     <ul class="topic-list">
         @foreach (var tag in Model.content) {
-            <li><a href="/tags/@(Jotter.Core.IOUtils.urlSlug(tag)).html">@tag <span aria-hidden="true">↗</span></a></li>
+            <li><a href="tags/@(Jotter.Core.IOUtils.urlSlug(tag)).html">@tag <span aria-hidden="true">↗</span></a></li>
         }
     </ul>
 </section>

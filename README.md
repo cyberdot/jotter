@@ -493,6 +493,10 @@ Use the final deployed origin for `url` before creating a production build:
 "url": "https://example.com"
 ```
 
+For a site hosted under a path, include it in `url`, for example `https://example.com/jotter`.
+Jotter prefixes manifest-declared stylesheet and script URLs with that path. Theme templates and
+content must also account for the path; links starting with `/` otherwise point to the domain root.
+
 ## Customizing a theme
 
 Themes installed by `init` or `theme copy` are owned by the site:

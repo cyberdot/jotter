@@ -4,6 +4,10 @@ open System
 open Jotter.Core.Config
 
 module OutputUrls =
+    let sitePath (config: ConfigurationModel) (relativePath: string) =
+        let basePath = Uri(config.url, UriKind.Absolute).AbsolutePath.TrimEnd('/')
+        $"{basePath}/{relativePath.TrimStart('/')}"
+
     let private combine (config: ConfigurationModel) (relativePath: string) =
         let root = Uri(config.url.TrimEnd('/') + "/", UriKind.Absolute)
         Uri(root, relativePath.TrimStart('/')).ToString()

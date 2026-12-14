@@ -6,7 +6,7 @@
   "slug": "build-and-publish"
 }
 
-[Documentation](/docs.html) / Build, preview, and publish
+[Documentation](docs.html) / Build, preview, and publish
 
 ## Build
 

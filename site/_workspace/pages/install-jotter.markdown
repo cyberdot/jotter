@@ -6,7 +6,7 @@
   "slug": "install-jotter"
 }
 
-[Documentation](/docs.html) / Install Jotter
+[Documentation](docs.html) / Install Jotter
 
 ## Standalone executable
 
@@ -50,4 +50,4 @@ Commit the tool manifest and use `dotnet tool restore` to restore it on another 
 
 The first theme listing or initialization may need internet access to download the theme catalog.
 
-[Next: Get started](/getting-started.html)
+[Next: Get started](getting-started.html)

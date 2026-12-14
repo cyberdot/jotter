@@ -1,3 +1,4 @@
+@{ var siteRoot = Jotter.Core.OutputUrls.sitePath(Model.config, "").TrimEnd('/'); }
 <!doctype html>
 <html lang="@Model.config.language">
 <head>
@@ -17,14 +18,14 @@
 </head>
 <body>
     <header class="site-header">
-        <a class="brand" href="/" aria-label="@Model.config.name home">
+        <a class="brand" href="@siteRoot/" aria-label="@Model.config.name home">
             <span class="brand-mark" aria-hidden="true">j</span>
             <span>@Model.config.name</span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
-            <a href="/">Home</a>
-            <a href="/working-with-themes.html">Themes</a>
-            <a href="/docs.html">Docs</a>
+            <a href="@siteRoot/">Home</a>
+            <a href="@siteRoot/working-with-themes.html">Themes</a>
+            <a href="@siteRoot/docs.html">Docs</a>
             <a class="nav-github" href="https://github.com/@Model.config.github">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
@@ -34,9 +35,9 @@
     </main>
 
     <footer class="site-footer">
-        <a class="footer-brand" href="/">@Model.config.name</a>
+        <a class="footer-brand" href="@siteRoot/">@Model.config.name</a>
         <p>Made for the independent web.</p>
-        <a href="/blog.rss">Follow along via RSS <span aria-hidden="true">↗</span></a>
+        <a href="@siteRoot/blog.rss">Follow along via RSS <span aria-hidden="true">↗</span></a>
     </footer>
     @Raw(Model.js)
 </body>

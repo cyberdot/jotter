@@ -23,13 +23,13 @@ module Assets =
     let cssLinks (context: BuildContext) =
         context.theme.manifest.styles
         |> declaredPaths context
-        |> List.map (fun path -> $"<link rel=\"stylesheet\" href=\"/{path}\" />")
+        |> List.map (fun path -> $"<link rel=\"stylesheet\" href=\"{OutputUrls.sitePath context.config path}\" />")
         |> String.concat Environment.NewLine
 
     let jsLinks (context: BuildContext) =
         context.theme.manifest.scripts
         |> declaredPaths context
-        |> List.map (fun path -> $"<script type=\"text/javascript\" src=\"/{path}\"></script>")
+        |> List.map (fun path -> $"<script type=\"text/javascript\" src=\"{OutputUrls.sitePath context.config path}\"></script>")
         |> String.concat Environment.NewLine
 
     let css (context: BuildContext) = cssLinks context

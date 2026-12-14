@@ -1,5 +1,6 @@
+@{ var siteRoot = Jotter.Core.OutputUrls.sitePath(Model.config, "").TrimEnd('/'); }
 <article class="article-shell">
-    <a class="back-link" href="/">← All writing</a>
+    <a class="back-link" href="@siteRoot/">← All writing</a>
     <header class="article-header">
         <p class="eyebrow">Field note</p>
         <h1>@Model.frontmatter.title</h1>
@@ -8,7 +9,7 @@
             @if (Model.frontmatter.tags.Length > 0) {
                 <span aria-hidden="true">·</span>
                 @foreach (var tag in Model.frontmatter.tags) {
-                    <a href="/tags/@(Jotter.Core.IOUtils.urlSlug(tag)).html">@tag</a>
+                    <a href="@siteRoot/tags/@(Jotter.Core.IOUtils.urlSlug(tag)).html">@tag</a>
                 }
             }
         </div>
@@ -21,6 +22,6 @@
     }
     <footer class="article-footer">
         <span>Written by @Model.config.author</span>
-        <a href="/">Back to @Model.config.name <span aria-hidden="true">↗</span></a>
+        <a href="@siteRoot/">Back to @Model.config.name <span aria-hidden="true">↗</span></a>
     </footer>
 </article>

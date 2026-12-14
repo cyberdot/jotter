@@ -57,3 +57,15 @@ let ``script asset declaration preserves nested paths`` () =
 
         test <@ links.Contains("src=\"/assets/js/vendor/highlight.js\"") @>
     )
+
+[<Fact>]
+let ``asset links include the configured site path`` () =
+    TestHelpers.withTempSite (fun paths ->
+        setupDeclaredAssets paths [ "assets/css/site.css" ] [ "assets/js/site.js" ]
+        let config = File.ReadAllText(paths.configFile)
+        File.WriteAllText(paths.configFile, config.Replace("http://localhost:5000", "https://cyberdot.dev/jotter/"))
+
+        let context = TestHelpers.buildContext paths
+        test <@ (Assets.css context).Contains("href=\"/jotter/assets/css/site.css\"") @>
+        test <@ (Assets.js context).Contains("src=\"/jotter/assets/js/site.js\"") @>
+    )

@@ -6,9 +6,9 @@
   "slug": "working-with-themes"
 }
 
-[Documentation](/docs.html) / Work with themes
+[Documentation](docs.html) / Work with themes
 
-Browse the [theme gallery](/theme-gallery.html) to see previews of the available themes.
+Browse the [theme gallery](theme-gallery.html) to see previews of the available themes.
 
 ## Find a theme
 
@@ -60,4 +60,4 @@ jotter theme update architect
 These commands refresh the catalog or a cached theme. They do **not** overwrite the editable theme
 already installed in your workspace; preserve your changes when applying an update.
 
-[Next: Build, preview, and publish](/build-and-publish.html)
+[Next: Build, preview, and publish](build-and-publish.html)

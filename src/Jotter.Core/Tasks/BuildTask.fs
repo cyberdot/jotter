@@ -51,7 +51,7 @@ module BuildTask =
 
         try
             render context
-            match OutputValidation.validate stagingPaths with
+            match OutputValidation.validate stagingPaths context.config.url with
             | Ok() -> publish paths stagingDirectory
             | Error errors ->
                 raise
